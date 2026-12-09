@@ -1,5 +1,7 @@
 # withnate-metadata-viewer
 
+[![CI](https://github.com/N-Graves/withnate-metadata-viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/withnate-metadata-viewer/actions/workflows/ci.yml)
+
 See everything hidden inside a photo — camera, timestamps, settings, and where it was taken — and
 strip it out before you share it.
 

@@ -9,6 +9,25 @@ defeat the point.
 
 MIT licensed.
 
+## Try it
+
+The live version runs at [withnate.co.uk/tools/metadata-viewer](https://withnate.co.uk/tools/metadata-viewer/). Nothing is uploaded: the file stays in your browser.
+
+## Run it locally
+
+Needs Node.js 20 or newer and git.
+
+```bash
+git clone https://github.com/N-Graves/withnate-metadata-viewer.git
+cd withnate-metadata-viewer
+npm ci
+npm run demo
+```
+
+Then open http://localhost:4176/demo/ . The demo page is `demo/index.html`, served with the freshly built files from `dist/`.
+
+To use it on your own site, run `npm run build`, copy the contents of `dist/` to your site, and add the markup described under Integration below.
+
 ## The finding, not the dump
 
 Most Exif viewers print ninety rows and leave you to spot the important one. **The important one is
@@ -143,6 +162,16 @@ ICC profile), APP14 (Adobe's colour transform), the quantisation and Huffman tab
 so the two segments whose removal would visibly change the picture both came through, while APP1 and
 APP13 went.
 
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Build into `dist/` |
+| `npm run test` | Run the tests |
+| `npm run lint` | Type-check (`tsc --noEmit`) |
+| `npm run smoke` | Build, then run the smoke check against the built output |
+| `npm run demo` | Build, then serve the demo page locally |
+
 ## Testing
 
 ```bash
@@ -154,6 +183,10 @@ npm run demo    # serves demo/ on :4176
 
 The strip tests assert on bytes: that the scan data after `SOS` is unchanged, that the colour profile
 and the decode tables survive, and that stripping an already-clean file changes nothing at all.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
